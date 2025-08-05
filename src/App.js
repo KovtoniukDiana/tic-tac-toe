@@ -1,25 +1,55 @@
-import logo from './logo.svg';
-import './App.css';
+import React, {useState} from 'react'
 
-function App() {
+export default function App() {
+
+  const [cells, setCells] = useState(Array(9).fill(null));
+  const [xIsNext, setXIsNext] = useState(true);
+
+  const handleClick = (index) => {
+
+    if (cells[index]) return;
+
+    let newArr = [...cells];
+
+    if(xIsNext) {
+
+      setXIsNext(false);
+
+      setCells(() => {
+        newArr[index] = 'X';
+
+        return (newArr);
+      });
+    }
+
+    if(!xIsNext) {
+      setXIsNext(true);
+      setCells(() => {
+        newArr[index] = 'O';
+
+        return (newArr);
+      });
+    }
+
+  }
+
+  const getWinner = () => {
+    
+  }
+
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+    <div className='wrapper'>
+      <div className='grid'>  
+        {cells.map((el, index) => (
+          <button key={index} onClick={() => handleClick(index)} > 
+            {el} 
+          </button>
+        ))}
+      </div>
 
-export default App;
+      <span>ПЕРЕМОЖЕЦЬ:</span>
+    </div>
+  )
+}
+  
